@@ -17,7 +17,7 @@ struct Day {
 	int hoursSlept = 0;
 	bool dreamt = false;
 	string dream = "";
-	int mood = 0;
+	string mood = "";
 	string subject = "";
 	int studyHours = 0;
 };
@@ -130,7 +130,7 @@ void loadMoodFromFile() {
 
 			int d = stoi(dayS);
 			if (d >= 0 && d < 365) {
-				days[d].mood = stoi(mood);
+				days[d].mood = mood;
 			}
 		}
 	}
@@ -144,7 +144,7 @@ void saveMoodFromFile() {
 		return;
 	}
 	for (int i = 0;i < 365;i++) {
-		if (days[i].mood != 0) {
+		if (days[i].mood != "") {
 			file << i << ";" << days[i].mood << ";"<< endl;
 		}
 	}
@@ -382,7 +382,7 @@ void sleep(int position) {
 }
 
 void mood(int position) {
-	if (days[position].mood != 0) {
+	if (days[position].mood != "") {
 		cout << "You already registered your mood for today" << endl;
 		cout << "Do you want to modify it?(1.yes 2.no)" << endl;
 		int update = inputControl(1, 2);
@@ -393,25 +393,29 @@ void mood(int position) {
 			cout << "3. good" << endl;
 			cout << "4. meh" << endl;
 			cout << "5. down" << endl;
-			cout << "previously ";
-			switch (days[position].mood) {
-			case 1:
-				cout << "euphoric" << endl;
-				break;
-			case 2:
-				cout << "happy" << endl;
-				break;
-			case 3:
-				cout << "good" << endl;
-				break;
-			case 4:
-				cout << "meh" << endl;
-				break;
-			case 5:
-				cout << "down" << endl;
+			cout << "previously " << days[position].mood << endl;;
+			switch (inputControl(1, 5)) {
+			case 1: {
+				days[position].mood = "euphoric";
 				break;
 			}
-			days[position].mood = inputControl(1, 5);
+			case 2: {
+				days[position].mood = "happy";
+				break;
+			}
+			case 3: {
+				days[position].mood = "good";
+				break;
+			}
+			case 4: {
+				days[position].mood = "meh";
+				break;
+			}
+			case 5: {
+				days[position].mood = "down";
+				break;
+			}
+			}
 			saveMoodFromFile();
 			cout << "mood tracker updated" << endl<<endl;
 			clear();
@@ -430,7 +434,28 @@ void mood(int position) {
 	cout << "3. good" << endl;
 	cout << "4. meh" << endl;
 	cout << "5. down" << endl;
-	days[position].mood = inputControl(1, 5);
+	switch (inputControl(1, 5) ){
+	case 1: {
+		days[position].mood = "euphoric";
+		break;
+	}
+	case 2: {
+		days[position].mood = "happy";
+		break;
+	}
+	case 3: {
+		days[position].mood = "good";
+		break;
+	}
+	case 4: {
+		days[position].mood = "meh";
+		break;
+	}
+	case 5: {
+		days[position].mood = "down";
+		break;
+	}
+	}
 	saveMoodFromFile();
 	cout << "Mood tracker updated" << endl<<endl;
 	clear();
@@ -622,28 +647,21 @@ void daysBack(int position, int daysBack) {
 		int meh = 0;
 		int down = 0;
 		for (start;start <= position;start++) {
-			switch (days[start].mood) {
-			case 1: {
+			if(days[start].mood == "euphoric"){
 				euphoric++;
-				break;
 			}
-			case 2: {
+			if (days[start].mood == "happy") {
 				happy++;
-				break;
 			}
-			case 3: {
+			if (days[start].mood == "good") {
 				good++;
-				break;
 			}
-			case 4: {
+			if (days[start].mood == "meh") {
 				meh++;
-				break;
 			}
-			case 5:{
+			if (days[start].mood == "down") {
 				down++;
-				break;
 		    }
-			}
 		}
 		cout << "Euphoric days: " << euphoric << endl;
 		cout << "happy days:    " << happy << endl;
@@ -736,30 +754,13 @@ void stats(int position) {
 			return;
 		}
 		case 3: {
-			if (days[position - 1].mood == 0) {
+			if (days[position - 1].mood == "") {
 				cout << "Yestreday you didn't registered your mood" << endl;
 				clear();
 				return;
 			}
 			cout << "   " << day << endl << endl;
-			cout << "mood: ";
-			switch (days[position - 1].mood) {
-			case 1:
-				cout << "euphoric" << endl;
-				break;
-			case 2:
-				cout << "happy" << endl;
-				break;
-			case 3:
-				cout << "good" << endl;
-				break;
-			case 4:
-				cout << "meh" << endl;
-				break;
-			case 5:
-				cout << "down" << endl;
-				break;
-			}
+			cout << "mood: " << days[position - 1].mood << endl;
 			cout << endl;
 			clear();
 			return;
@@ -846,29 +847,12 @@ void recap() {
 		}
 		case 3: {
 			cout << getDate(day) << endl << endl;
-			if (days[day].mood == 0) {
+			if (days[day].mood == "") {
 				cout << "You didn't registered your mood that day" << endl;
 				clear();
 				break;
 			}
-			cout << "mood: ";
-			switch (days[day].mood) {
-			case 1:
-				cout << "euphoric" << endl;
-				break;
-			case 2:
-				cout << "happy" << endl;
-				break;
-			case 3:
-				cout << "good" << endl;
-				break;
-			case 4:
-				cout << "meh" << endl;
-				break;
-			case 5:
-				cout << "down" << endl;
-				break;
-			}
+			cout << "mood: " << days[day].mood << endl;
 			cout << endl;
 			clear();
 			break;
