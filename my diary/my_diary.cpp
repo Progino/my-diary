@@ -32,6 +32,7 @@ const string MOOD =  "mood.txt";
 const string STUDY = "study.txt";
 const string GOALS = "goals.txt";
 
+
 void clear() {
 	cout << "Press enter to continue" << endl;
 	cin.get();
@@ -238,6 +239,19 @@ int inputControl(int min, int max) {
 			return input;
 		}
 	}
+}
+
+int askCategory(bool exit = false) {
+	cout << "What do you want to see?" << endl;
+	cout << "1. sport" << endl;
+	cout << "2. sleep" << endl;
+	cout << "3. mood" << endl;
+	cout << "4. study" << endl;
+	if (exit) {
+		cout << "5.  return to menu" << endl;
+		return inputControl(1, 5);
+	}
+	return inputControl(1, 4);
 }
 
 int currentDay() {
@@ -600,12 +614,7 @@ void objective() {
 }
 
 void daysBack(int position, int daysBack) {
-	cout << "What do you want to see?" << endl;
-	cout << "1. sport" << endl;
-	cout << "2. sleep" << endl;
-	cout << "3. mood" << endl;
-	cout << "4. study" << endl;
-	int choice = inputControl(1, 4);
+	int choice = askCategory();
 	switch (choice) {
 	case 1: {
 		cout << "Last " << daysBack << " days" << endl;
@@ -695,7 +704,9 @@ void daysBack(int position, int daysBack) {
 }
 
 void stats(int position) {
+	cout << "---------------" << endl;
 	cout << "     STATS     " << endl;
+	cout << "---------------" << endl;
 	cout << "1. yesterday   " << endl;
 	cout << "2. last 7 days " << endl;
 	cout << "3. last 30 days" << endl;
@@ -704,12 +715,7 @@ void stats(int position) {
 	case 1: {
 		system("cls");
 		string day = getDate(position - 1);
-		cout << "What do you want to see?" << endl;
-		cout << "1. sport" << endl;
-		cout << "2. sleep" << endl;
-		cout << "3. mood" << endl;
-		cout << "4. study" << endl;
-		int choice = inputControl(1, 4);
+		int choice = askCategory();
 		switch (choice) {
 		case 1: {
 			if (days[position - 1].sport == "") {
@@ -779,10 +785,12 @@ void stats(int position) {
 		}
 	}
 	case 2: {
+		system("cls");
 		daysBack(position, 7);
 		return;
 	}
 	case 3: {
+		system("cls");
 		daysBack(position, 30);
 		return;
 	}
@@ -793,14 +801,8 @@ void recap() {
 	cout << "What date do you want to see?" << endl<<endl;
 	int day = getDay();
 	while (true) {
+		int choice = askCategory(true);
 		system("cls");
-		cout << "What do you want to see?" << endl;
-		cout << "1. Sport" << endl;
-		cout << "2. Sleep" << endl;
-		cout << "3. Mood" << endl;
-		cout << "4. study" << endl;
-		cout << "5. return to menu" << endl;
-		int choice = inputControl(1, 5);
 		switch (choice) {
 		case 1: {
 			cout << getDate(day) << endl << endl;
@@ -878,6 +880,9 @@ void recap() {
 
 int menu() {
 	int choice;
+	cout << "-----------------" << endl;
+	cout << "      DIARY      " << endl;
+	cout << "-----------------" << endl;
 	cout << "1. sport" << endl;
 	cout << "2. Sleep" << endl;
 	cout << "3. mood" << endl;
