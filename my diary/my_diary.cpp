@@ -32,6 +32,12 @@ const string MOOD =  "mood.txt";
 const string STUDY = "study.txt";
 const string GOALS = "goals.txt";
 
+void clear() {
+	cout << "Press enter to continue" << endl;
+	cin.get();
+	system("cls");
+}
+
 void loadSportFromFile() {
 	ifstream file(SPORT);
 	if (!file.is_open()) {
@@ -283,15 +289,13 @@ void sport(int position) {
 			}
 			days[position].fatigue = inputControl(1, 3);
 			saveSportFromFile();
-			cout << "Sport tracker updated" << endl;
-			cin.get();
-			system("cls");
+			cout << "Sport tracker updated" << endl<<endl;
+			clear();
 			return;
 		}
 		else if (sport == 2) {
-			cout << "Sport unchanged. Press Enter to return to menu" << endl;
-			cin.get();
-			system("cls");
+			cout << "Sport unchanged." << endl;
+			clear();
 			return;
 		}
 	}
@@ -305,9 +309,8 @@ void sport(int position) {
 	cout << "3. Exhausted" << endl;
 	days[position].fatigue = inputControl(1, 3);
 	saveSportFromFile();
-	cout << "Sport tracker updated" << endl;
-	cin.get();
-	system("cls");
+	cout << "Sport tracker updated" << endl<<endl;
+	clear();
 	return;
 }
 
@@ -352,15 +355,13 @@ void sleep(int position) {
 				days[position].dream = "";
 			}
 			saveSleepFromFile();
-			cout << "Sleep tracker updated" << endl;
-			cin.get();
-			system("cls");
+			cout << "Sleep tracker updated" << endl << endl;
+			clear();
 			return;
 		}
 		else if (update == 2) {
-			cout << "Sleep unchanged. Press Enter to return to menu" << endl;
-			cin.get();
-			system("cls");
+			cout << "Sleep unchanged" << endl;
+			clear();
 			return;
 		}
 	}
@@ -375,9 +376,8 @@ void sleep(int position) {
 		getline(cin, days[position].dream);
 	}
 	saveSleepFromFile();
-	cout << "Sleep tracker updated" << endl;
-	cin.get();
-	system("cls");
+	cout << "Sleep tracker updated" << endl<<endl;
+	clear();
 	return;
 }
 
@@ -413,15 +413,13 @@ void mood(int position) {
 			}
 			days[position].mood = inputControl(1, 5);
 			saveMoodFromFile();
-			cout << "mood tracker updated" << endl;
-			cin.get();
-			system("cls");
+			cout << "mood tracker updated" << endl<<endl;
+			clear();
 			return;
 		}
 		else if (update == 2) {
-			cout << "Mood unchanged. Press Enter to return to menu" << endl;
-			cin.get();
-			system("cls");
+			cout << "Mood unchanged" << endl;
+			clear();
 			return;
 		}
 
@@ -434,9 +432,8 @@ void mood(int position) {
 	cout << "5. down" << endl;
 	days[position].mood = inputControl(1, 5);
 	saveMoodFromFile();
-	cout << "Mood tracker updated" << endl;
-	cin.get();
-	system("cls");
+	cout << "Mood tracker updated" << endl<<endl;
+	clear();
 	return;
 }
 
@@ -457,15 +454,13 @@ void study(int position) {
 			cout << "How many hours did you study today?" << endl;
 			days[position].studyHours = inputControl(0, 24);
 			saveStudyFromFile();
-			cout << "Study tracker updated" << endl;
-			cin.get();
-			system("cls");
+			cout << "Study tracker updated" << endl<<endl;
+			clear();
 			return;
 		}
 		else if (change == 2) {
-			cout << "Subject unchanged. Press Enter to return to menu" << endl;
-			cin.get();
-			system("cls");
+			cout << "Subject unchanged" << endl;
+			clear();
 			return;
 		}
 	}
@@ -474,9 +469,8 @@ void study(int position) {
 	cout << "How many hours did you study it?" << endl;
 	days[position].studyHours = inputControl(0, 24);
 	saveStudyFromFile();
-	cout << "Study tracker updated" << endl;
-	cin.get();
-	system("cls");
+	cout << "Study tracker updated" << endl<<endl;
+	clear();
 	return;
 }
 
@@ -533,34 +527,26 @@ void objective() {
 			goals.push_back(newGoal);
 			cout << endl << "Goal added succesfully" << endl;
 			saveGoalsFromFile();
-			cout << "(Press enter)" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
 		}
 		case 2: {
 			cout << "GOALS" << endl << endl;
 			if (goals.empty()) {
 				cout << "Add a goal first" << endl;
-				cout <<endl<< "(Press enter)" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			for (size_t i = 0;i < goals.size();i++) {
 				cout << "[] " << goals[i] << endl;
 			}
-			cout <<endl<< "(Press enter)" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
 		}
 		case 3: {
 			if (goals.empty()) {
 				cout << "Add a goal first" << endl;
-				cout << endl <<  "(Press enter)" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			cout << "What goal did you complete?" << endl<<endl;
@@ -574,11 +560,9 @@ void objective() {
 				break;
 			}
 			goals.erase(goals.begin() + check - 1);
-			cout <<endl<< "Goal comleted succesfully" << endl;
+			cout <<endl<< "Goal completed succesfully" << endl;
 			saveGoalsFromFile();
-			cout << "(Press enter)" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
 		}
 		case 4: {
@@ -588,6 +572,220 @@ void objective() {
 		}
 	}
 
+}
+
+void daysBack(int position, int daysBack) {
+	cout << "What do you want to see?" << endl;
+	cout << "1. sport" << endl;
+	cout << "2. sleep" << endl;
+	cout << "3. mood" << endl;
+	cout << "4. study" << endl;
+	int choice = inputControl(1, 4);
+	switch (choice) {
+	case 1: {
+		cout << "Last " << daysBack << " days" << endl;
+		int start = position - (daysBack - 1);
+		int sportHours = 0;
+		int lazyDays = 0;
+		for (start; start <= position; start++) {
+			if (days[start].sport == "") {
+				lazyDays++;
+			}
+			if (days[start].sport != "") {
+				sportHours += days[start].sportHours;
+			}
+		}
+		cout << "Total hours:        " << sportHours << endl;
+		cout << "Days without sport: " << lazyDays << endl;
+		cout << endl;
+		clear();
+		return;
+	}
+	case 2: {
+		cout << "Last " << daysBack << " days" << endl;
+		int start = position - (daysBack - 1);
+		float totalHours = 0;
+		for (start;start <= position;start++) {
+			totalHours += days[start].hoursSlept;
+		}
+		totalHours /= daysBack;
+		cout << "Average sleep per day: " << totalHours << endl;
+		clear();
+		return;
+	}
+	case 3: {
+		cout << "Last " << daysBack << " days" << endl;
+		int start = position - (daysBack - 1);
+		int euphoric = 0;
+		int happy = 0;
+		int good = 0;
+		int meh = 0;
+		int down = 0;
+		for (start;start <= position;start++) {
+			switch (days[start].mood) {
+			case 1: {
+				euphoric++;
+				break;
+			}
+			case 2: {
+				happy++;
+				break;
+			}
+			case 3: {
+				good++;
+				break;
+			}
+			case 4: {
+				meh++;
+				break;
+			}
+			case 5:{
+				down++;
+				break;
+		    }
+			}
+		}
+		cout << "Euphoric days: " << euphoric << endl;
+		cout << "happy days:    " << happy << endl;
+		cout << "good days:     " << good << endl;
+		cout << "meh days:      " << meh << endl;
+		cout << "down:          " << down << endl;
+		cout << endl;
+		clear();
+		return;
+	}
+	case 4: {
+		cout << "Last " << daysBack << " days" << endl;
+		int start = position - (daysBack - 1);
+		int hoursStudied = 0;
+		int freeDays = 0;
+		for (start;start <= position;start++) {
+			if (days[start].subject == "") {
+				freeDays++;
+			}
+			if (days[start].subject != "") {
+				hoursStudied += days[start].studyHours;
+			}
+		}
+		cout << "Total hours: " << hoursStudied << endl;
+		cout << "Free days:   " << freeDays << endl;
+		cout << endl;
+		clear();
+		return;
+	}
+	}
+}
+
+void stats(int position) {
+	cout << "     STATS     " << endl;
+	cout << "1. yesterday   " << endl;
+	cout << "2. last 7 days " << endl;
+	cout << "3. last 30 days" << endl;
+	int stats = inputControl(1, 3);
+	switch (stats) {
+	case 1: {
+		system("cls");
+		string day = getDate(position - 1);
+		cout << "What do you want to see?" << endl;
+		cout << "1. sport" << endl;
+		cout << "2. sleep" << endl;
+		cout << "3. mood" << endl;
+		cout << "4. study" << endl;
+		int choice = inputControl(1, 4);
+		switch (choice) {
+		case 1: {
+			if (days[position - 1].sport == "") {
+				cout << "Yestreday you didn't registered any sport" << endl;
+				clear();
+				return;
+			}
+			cout <<"   " <<day << endl << endl;
+			cout << "sport:   " << days[position - 1].sport << endl;
+			cout << "hours:   " << days[position - 1].sportHours << endl;
+			cout << "fatigue: ";
+			switch(days[position - 1].fatigue) {
+			case 1: {
+				cout << "Energized" << endl;
+				break;
+			}
+			case 2: {
+				cout << "Tired (good fatigue)" << endl;
+				break;
+			}
+			case 3: {
+				cout << "Exhausted" << endl;
+				break;
+			}
+			}
+			cout << endl;
+			clear();
+			return;
+		}
+		case 2: {
+			if (days[position - 1].hoursSlept == 0) {
+				cout << "Yestreday you didn't sleep" << endl;
+				clear();
+				return;
+			}
+			cout << "   " << day << endl << endl;
+			cout << "hours: " << days[position - 1].hoursSlept << endl;
+			if (days[position-1].dreamt) {
+				cout << "dream: " << days[position - 1].dream << endl;
+			}
+			clear();
+			return;
+		}
+		case 3: {
+			if (days[position - 1].mood == 0) {
+				cout << "Yestreday you didn't registered your mood" << endl;
+				clear();
+				return;
+			}
+			cout << "   " << day << endl << endl;
+			cout << "mood: ";
+			switch (days[position - 1].mood) {
+			case 1:
+				cout << "euphoric" << endl;
+				break;
+			case 2:
+				cout << "happy" << endl;
+				break;
+			case 3:
+				cout << "good" << endl;
+				break;
+			case 4:
+				cout << "meh" << endl;
+				break;
+			case 5:
+				cout << "down" << endl;
+				break;
+			}
+			cout << endl;
+			clear();
+			return;
+		}
+		case 4: {
+			if (days[position - 1].subject == "") {
+				cout << "Yesterday you didn't registered your study" << endl;
+				clear();
+				return;
+			}
+			cout << "Subject: " << days[position - 1].subject << endl;
+			cout << "Hours  : " << days[position - 1].studyHours << endl<<endl;
+			clear();
+			return;
+		}
+		}
+	}
+	case 2: {
+		daysBack(position, 7);
+		return;
+	}
+	case 3: {
+		daysBack(position, 30);
+		return;
+	}
+	}
 }
 
 void recap() {
@@ -606,10 +804,8 @@ void recap() {
 		case 1: {
 			cout << getDate(day) << endl << endl;
 			if (days[day].sport == "") {
-				cout << "You didn't practice any spport that day" << endl;
-				cout << "Press enter to return" << endl;
-				cin.get();
-				system("cls");
+				cout << "You didn't practice any sport that day" << endl;
+				clear();
 				break;
 			}
 			cout << "sport:   " << days[day].sport << endl;
@@ -629,36 +825,30 @@ void recap() {
 				break;
 			}
 			}
-			cout <<endl<< "Press enter to return" << endl;
-			cin.get();
-			system("cls");
+			cout << endl;
+			clear();
 			break;
 		}
 		case 2: {
 			cout << getDate(day) << endl << endl;
 			if (days[day].hoursSlept == 0) {
 				cout << "You didn't sleep that night" << endl;
-				cout << "Press enter to return" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			cout << "Hours: " << days[day].hoursSlept << endl;
 			if (days[day].dreamt) {
 				cout << "dream: " << days[day].dream << endl;
 			}
-			cout <<endl<< "Press enter to return" << endl;
-			cin.get();
-			system("cls");
+			cout <<endl;
+			clear();
 			break;
 		}
 		case 3: {
 			cout << getDate(day) << endl << endl;
 			if (days[day].mood == 0) {
 				cout << "You didn't registered your mood that day" << endl;
-				cout << "Press enter to return" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			cout << "mood: ";
@@ -679,25 +869,20 @@ void recap() {
 				cout << "down" << endl;
 				break;
 			}
-			cout <<endl<< "Press enter to return" << endl;
-			cin.get();
-			system("cls");
+			cout << endl;
+			clear();
 			break;
 		}
 		case 4: {
 			cout << getDate(day) << endl << endl;
 			if (days[day].subject == "") {
 				cout << "You didn't registered your study that day" << endl;
-				cout << "Press enter to return" << endl;
-				cin.get();
-				system("cls");
+				clear();
 				break;
 			}
 			cout << "Subject: " << days[day].subject << endl;
 			cout << "Hours  : " << days[day].studyHours << endl;
-			cout << endl << "Press enter to return" << endl;
-			cin.get();
-			system("cls");
+			clear();
 			break;
 		}
 		case 5:
@@ -715,8 +900,9 @@ int menu() {
 	cout << "4. study" << endl;
 	cout << "5. objective" << endl;
 	cout << "6. recap" << endl;
-	cout << "7. exit" << endl;
-	choice = inputControl(1, 7);
+	cout << "7. stats" << endl;
+	cout << "8. exit" << endl;
+	choice = inputControl(1, 8);
 	return choice;
 }
 
@@ -762,6 +948,11 @@ int main() {
 			break;
 		}
 		case 7: {
+			system("cls");
+			stats(position);
+			break;
+		}
+		case 8: {
 			return 0;
 		}
 		}
