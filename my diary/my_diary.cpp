@@ -22,19 +22,15 @@ struct Day {
 	int studyHours = 0;
 };
 
-struct Goal {
-	bool done = false;
-	string goal = "";
-};
-
 vector <Day> days(365);
-vector <Goal> goals;
+vector <string> goals;
 //maybe vector for years that include Day vectors
 
 const string SPORT = "sport.txt";
 const string SLEEP = "sleep.txt";
 const string MOOD =  "mood.txt";
 const string STUDY = "study.txt";
+const string GOALS = "goals.txt";
 
 void loadSportFromFile() {
 	ifstream file(SPORT);
@@ -182,6 +178,36 @@ void saveStudyFromFile() {
 		if (days[i].subject != "") {
 			file << i << ";" << days[i].subject << ";" << days[i].studyHours << ";"<< endl;
 		}
+	}
+	file.close();
+}
+
+void loadGoalsFromFile() {
+	ifstream file(GOALS);
+	if (!file.is_open()) {
+		cout << "Unable to open the file" << endl;
+		return;
+	}
+
+	string line;
+	while (getline(file, line) && !line.empty()) {
+		stringstream ss(line);
+		string  goal;
+		if (getline(ss, goal, ';')) {
+			goals.push_back(goal);
+		}
+	}
+	file.close();
+}
+
+void saveGoalsFromFile() {
+	ofstream file(GOALS);
+	if (!file.is_open()) {
+		cout << "Unable to open the file" << endl;
+		return;
+	}
+	for (size_t i = 0;i < goals.size();i++) {
+		file << goals[i]<<";"<<endl;
 	}
 	file.close();
 }
@@ -490,8 +516,7 @@ string getDate(int finalDay) {
 
 	return to_string(day) + "/" + to_string(month);
 }
-//make that you can continue to choose an option as many time you want
-//add saving files
+
 void objective() {
 	while (true) {
 		cout << "1. add goal" << endl;
@@ -499,13 +524,15 @@ void objective() {
 		cout << "3. check off goal" << endl;
 		cout << "4. exit" << endl;
 		int goal = inputControl(1, 4);
+		system("cls");
 		switch (goal) {
 		case 1: {
-			Goal newGoal;
+			string newGoal;
 			cout << "What's your goal:" << endl;
-			getline(cin, newGoal.goal);
+			getline(cin, newGoal);
 			goals.push_back(newGoal);
 			cout << endl << "Goal added succesfully" << endl;
+			saveGoalsFromFile();
 			cout << "(Press enter)" << endl;
 			cin.get();
 			system("cls");
@@ -521,7 +548,7 @@ void objective() {
 				break;
 			}
 			for (size_t i = 0;i < goals.size();i++) {
-				cout << "[] " << goals[i].goal << endl;
+				cout << "[] " << goals[i] << endl;
 			}
 			cout <<endl<< "(Press enter)" << endl;
 			cin.get();
@@ -536,20 +563,26 @@ void objective() {
 				system("cls");
 				break;
 			}
-			cout << "What goal did you complete?" << endl;
+			cout << "What goal did you complete?" << endl<<endl;
 			for (size_t i = 0;i < goals.size();i++) {
-				cout << i + 1 << "[]" << goals[i].goal << endl;;
+				cout << i + 1 << "[]" << goals[i] << endl;;
 			}
-			int check = inputControl(1, goals.size());
-
+			cout << goals.size() + 1 << ". none" << endl;
+			int check = inputControl(1, goals.size() + 1);
+			if (check == goals.size() + 1) {
+				system("cls");
+				break;
+			}
 			goals.erase(goals.begin() + check - 1);
-			cout << "Goal comleted succesfully" << endl;
+			cout <<endl<< "Goal comleted succesfully" << endl;
+			saveGoalsFromFile();
 			cout << "(Press enter)" << endl;
 			cin.get();
 			system("cls");
 			break;
 		}
 		case 4: {
+			system("cls");
 			return;
 		}
 		}
@@ -688,11 +721,11 @@ int menu() {
 }
 
 int main() {
-	int goals = 0;
 	loadSportFromFile();
 	loadSleepFromFile();
 	loadMoodFromFile();
 	loadStudyFromFile();
+	loadGoalsFromFile();
 	int position = currentDay();
 
 	while (true) {
