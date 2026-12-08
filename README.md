@@ -34,3 +34,9 @@ You can see recap of a specific day or see the stats of yesterday or the last we
 download the zip file, extract it (make sure that the .txt files are in the same folder of the .exe file).
 Then open the .exe file and start keeping track of your habits.
 
+# How it is made
+It is all in the terminal and built using c++.
+For the editor I used Visual studio community 2026.
+To travel trough the options I used a number system:
+where the program let you see every action you can do with a number before,
+by pressing that number the program execute the action correlated
